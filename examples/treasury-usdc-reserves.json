@@ -1,0 +1,9 @@
+{
+  "reportUrl": "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/USDCAttestationReports/2026/2026%20USDC_Examination%20Report%20October%2026.pdf",
+  "redemptionTermsUrl": "https://www.circle.com/legal/usdc-terms",
+  "reportPublished": "2026-11-25",
+  "snapshots": [
+    { "asOf": "2026-10-23", "reserveUsd": 71629188599, "circulationUsdc": 71551284560 },
+    { "asOf": "2026-10-30", "reserveUsd": 70531865375, "circulationUsdc": 70453807800 }
+  ]
+}

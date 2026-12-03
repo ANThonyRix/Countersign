@@ -12,6 +12,7 @@
     "wallet:new": "tsx scripts/new-wallet.ts",
     "serve": "tsx src/server.ts",
     "settlement": "tsx scripts/settlement.ts",
+    "treasury": "tsx scripts/treasury.ts",
     "confidential": "tsx scripts/confidential.ts",
     "build:confidential": "node scripts/build-confidential.mjs",
     "start": "tsx src/server.ts",

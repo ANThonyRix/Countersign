@@ -1,0 +1,11 @@
+{
+  "name": "Illustrative USDC treasury",
+  "basis": "illustrative",
+  "liquidUsdcCents": 98000000,
+  "redemptionUsdCents": 100000000,
+  "depegStressBps": 500,
+  "protocols": [
+    { "name": "Illustrative lending position", "usdcCents": 12000000, "withdrawableCents": 5000000 },
+    { "name": "Illustrative locked vault", "usdcCents": 8000000, "withdrawableCents": 0 }
+  ]
+}

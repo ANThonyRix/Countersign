@@ -1,0 +1,259 @@
+{
+  "memo_version": 1,
+  "id": "treasury-2026-12-03-9ad477ce",
+  "created_at": "2026-12-03T12:06:17.547Z",
+  "pack": "treasury",
+  "mission": "Stablecoin Treasury Intelligence (#51)",
+  "subject": {
+    "name": "Illustrative USDC treasury",
+    "fields": {
+      "portfolio": "{\"name\":\"Illustrative USDC treasury\",\"basis\":\"illustrative\",\"liquidUsdcCents\":98000000,\"redemptionUsdCents\":100000000,\"depegStressBps\":500,\"protocols\":[{\"name\":\"Illustrative lending position\",\"usdcCents\":12000000,\"withdrawableCents\":5000000},{\"name\":\"Illustrative locked vault\",\"usdcCents\":8000000,\"withdrawableCents\":0}]}",
+      "reserves": "{\"reportUrl\":\"https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/USDCAttestationReports/2026/2026%20USDC_Examination%20Report%20October%2026.pdf\",\"redemptionTermsUrl\":\"https://www.circle.com/legal/usdc-terms\",\"reportPublished\":\"2026-11-25\",\"snapshots\":[{\"asOf\":\"2026-10-23\",\"reserveUsd\":71629188599,\"circulationUsdc\":71551284560},{\"asOf\":\"2026-10-30\",\"reserveUsd\":70531865375,\"circulationUsdc\":70453807800}]}"
+    }
+  },
+  "decision": "REVIEW",
+  "decision_label": "REVIEW",
+  "reasons": [
+    "depeg shortfall: $21891.40.",
+    "withdrawal-freeze shortfall: $20392.00."
+  ],
+  "findings": [
+    {
+      "checkId": "treasury:issuer",
+      "title": "USDC issuer reserves",
+      "why": "Track audited period coverage and the age of the published evidence.",
+      "verdict": "clear",
+      "summary": "2026-10-30: $70531865375 in reported reserves vs 70453807800 USDC in circulation.",
+      "facts": {
+        "asOf": "2026-10-30",
+        "reserveUsd": 70531865375,
+        "circulationUsdc": 70453807800,
+        "previous": {
+          "asOf": "2026-10-23",
+          "reserveUsd": 71629188599,
+          "circulationUsdc": 71551284560
+        },
+        "reportPublished": "2026-11-25",
+        "ageDays": 34,
+        "reserveSurplusUsd": 78057575,
+        "backingBps": 10011,
+        "netCirculationChangeUsdc": -1097476760,
+        "fresh": true
+      },
+      "publicSource": "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/USDCAttestationReports/2026/2026%20USDC_Examination%20Report%20October%2026.pdf",
+      "critical": true,
+      "corroboration": "not_needed",
+      "evidence": []
+    },
+    {
+      "checkId": "treasury:market",
+      "title": "USDC/USD market evidence",
+      "why": "A spot price is distinct from issuer redemption at par.",
+      "verdict": "clear",
+      "summary": "Lower verified venue price: $0.999600 per USDC.",
+      "facts": {
+        "observedMicros": 999600,
+        "spreadBps": 5,
+        "basis": "telegraph"
+      },
+      "critical": true,
+      "corroboration": "confirmed",
+      "evidence": [
+        "usdc-usd-crypto-kraken",
+        "usdc-usd-crypto-coinbase"
+      ]
+    },
+    {
+      "checkId": "treasury:positions",
+      "title": "Protocol exposure and redemption access",
+      "why": "Issuer reserves do not guarantee liquidity in the portfolio or access to Circle Mint.",
+      "verdict": "clear",
+      "summary": "Protocol positions and wallet balances are illustrative. Only amounts marked withdrawable are available in the spot scenario.",
+      "facts": {
+        "basis": "illustrative",
+        "walletUsdcCents": 98000000,
+        "deployedUsdcCents": 20000000,
+        "withdrawableUsdcCents": 5000000,
+        "restrictedUsdcCents": 15000000,
+        "protocols": [
+          {
+            "name": "Illustrative lending position",
+            "usdcCents": 12000000,
+            "withdrawableCents": 5000000
+          },
+          {
+            "name": "Illustrative locked vault",
+            "usdcCents": 8000000,
+            "withdrawableCents": 0
+          }
+        ]
+      },
+      "publicSource": "https://www.circle.com/legal/usdc-terms",
+      "critical": false,
+      "corroboration": "not_needed",
+      "evidence": []
+    },
+    {
+      "checkId": "treasury:scenario:spot",
+      "title": "Liquidity: spot",
+      "why": "Compare immediately available USDC valued in USD with the requested redemption.",
+      "verdict": "clear",
+      "summary": "COVERED: $1029588.00 available against $1000000.00 requested; shortfall $0.00.",
+      "facts": {
+        "name": "spot",
+        "priceMicros": 999600,
+        "liquidUsdcCents": 103000000,
+        "availableUsdCents": 102958800,
+        "redemptionUsdCents": 100000000,
+        "shortfallUsdCents": 0,
+        "status": "COVERED"
+      },
+      "critical": true,
+      "corroboration": "not_needed",
+      "evidence": [
+        "usdc-usd-crypto-kraken",
+        "usdc-usd-crypto-coinbase"
+      ]
+    },
+    {
+      "checkId": "treasury:scenario:depeg",
+      "title": "Liquidity: depeg",
+      "why": "Compare immediately available USDC valued in USD with the requested redemption.",
+      "verdict": "flag",
+      "summary": "REVIEW: $978108.60 available against $1000000.00 requested; shortfall $21891.40.",
+      "facts": {
+        "name": "depeg",
+        "priceMicros": 949620,
+        "liquidUsdcCents": 103000000,
+        "availableUsdCents": 97810860,
+        "redemptionUsdCents": 100000000,
+        "shortfallUsdCents": 2189140,
+        "status": "REVIEW"
+      },
+      "critical": true,
+      "corroboration": "not_needed",
+      "evidence": [
+        "usdc-usd-crypto-kraken",
+        "usdc-usd-crypto-coinbase"
+      ]
+    },
+    {
+      "checkId": "treasury:scenario:withdrawal-freeze",
+      "title": "Liquidity: withdrawal-freeze",
+      "why": "Compare immediately available USDC valued in USD with the requested redemption.",
+      "verdict": "flag",
+      "summary": "REVIEW: $979608.00 available against $1000000.00 requested; shortfall $20392.00.",
+      "facts": {
+        "name": "withdrawal-freeze",
+        "priceMicros": 999600,
+        "liquidUsdcCents": 98000000,
+        "availableUsdCents": 97960800,
+        "redemptionUsdCents": 100000000,
+        "shortfallUsdCents": 2039200,
+        "status": "REVIEW"
+      },
+      "critical": true,
+      "corroboration": "not_needed",
+      "evidence": [
+        "usdc-usd-crypto-kraken",
+        "usdc-usd-crypto-coinbase"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "usdc-usd-crypto-kraken",
+      "checkId": "treasury:market",
+      "role": "primary",
+      "intent": "CRYPTO_PRICE_USD",
+      "minerId": "crypto-kraken",
+      "costUsd": 0.01,
+      "at": "2026-12-03T12:06:12.375Z",
+      "receipt": {
+        "receipt_hash": "0x2b3e9354e981a4255aec2211c6877a7cce7310e0e5c2813e454125c6bf0c2a32",
+        "rail": "escrow",
+        "payer": "0x77301a935d97f9c08d1f50829060b0eb31346d5e",
+        "miner": "2865",
+        "intent": "CRYPTO_PRICE_USD",
+        "amount_uusdc": "10000",
+        "epoch_id": 109,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1796299610
+      },
+      "signalHash": "0x07abd2a18c4f011ec21ff2b9cc33019bbd96a260bb1ea674d655e1f8176c144f",
+      "durationMs": 297,
+      "minerName": "Kraken Spot Price",
+      "verification": {
+        "found": true,
+        "localHashMatch": true,
+        "payerMatches": true,
+        "nodeVerified": true
+      },
+      "result": {
+        "pair": "USDC-USD",
+        "venue": "kraken",
+        "priceMicros": 999600,
+        "signalObservedAt": "2026-12-03T12:06:50.630Z"
+      },
+      "verdict": "clear"
+    },
+    {
+      "id": "usdc-usd-crypto-coinbase",
+      "checkId": "treasury:market",
+      "role": "crosscheck",
+      "intent": "CRYPTO_PRICE_USD",
+      "minerId": "crypto-coinbase",
+      "costUsd": 0.01,
+      "at": "2026-12-03T12:06:14.594Z",
+      "receipt": {
+        "receipt_hash": "0x51c43890cdb189d53bdbf5a395543d6b8d5afb6b9d448d3365e7ecb12bbcad23",
+        "rail": "escrow",
+        "payer": "0x77301a935d97f9c08d1f50829060b0eb31346d5e",
+        "miner": "2864",
+        "intent": "CRYPTO_PRICE_USD",
+        "amount_uusdc": "10000",
+        "epoch_id": 109,
+        "settlement": "epoch",
+        "chain": "telegraph",
+        "timestamp": 1796299613
+      },
+      "signalHash": "0x16b67f947b51b442a562780819149e40da4232707d7b1018b1a650070619ff4e",
+      "durationMs": 234,
+      "minerName": "Coinbase Spot Price",
+      "verification": {
+        "found": true,
+        "localHashMatch": true,
+        "payerMatches": true,
+        "nodeVerified": true
+      },
+      "result": {
+        "pair": "USDC-USD",
+        "venue": "coinbase",
+        "priceMicros": 1000000,
+        "signalObservedAt": "2026-12-03T12:06:52.737Z"
+      },
+      "verdict": "clear"
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "answered": 6,
+    "unknown": 0,
+    "skipped": 0
+  },
+  "cost": {
+    "total_usd": 0.02,
+    "paid_calls": 2,
+    "budget_usd": 0.02,
+    "per_finding_usd": 0.003333
+  },
+  "network": {
+    "node": "https://devnode.telegraphprotocol.com",
+    "chain": "eip155:11155111",
+    "asset": "test USDC"
+  },
+  "agent": "0x77301A935d97F9c08d1F50829060B0Eb31346d5E",
+  "digest": "0x6462eeda5622f6456e788d0f87d8032e7270a0c78d54da2ef1e274100de599e3",
+  "signature": "0xe2ef7ea8e81699d4473ef3207be894fd973cd2f08c6ca2d9bfc84af7eefa33342fdaa7b01abfe1b13e8de26054d1ffb79f67b8af35280979bf3ca87441609eb41b"
+}

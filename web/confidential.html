@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self' https://api.devnet.solana.com wss://api.devnet.solana.com; form-action 'none'; base-uri 'none'">
   <title>Confidential Institutional Intelligence | Countersign</title>
-  <meta name="description" content="Verify SOL/USD market evidence and check redemption liquidity with confidential computation on Solana Devnet.">
+  <meta name="description" content="Check confidential SOL liquidity and compare signed USDC treasury runs on Ethereum Sepolia and Solana Devnet.">
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -25,6 +25,7 @@
     <header class="liquidity-intro">
       <h1>Confidential liquidity check</h1>
       <p class="lede">See whether a fund can cover a redemption after a 20% drop in SOL. Arcium computes on encrypted amounts and your browser decrypts the verdict.</p>
+      <a class="liquidity-link" href="#treasury">Compare USDC treasury runs</a>
     </header>
     <div class="liquidity-workspace">
       <form id="liquidity-form" class="liquidity-form" autocomplete="off" aria-labelledby="positions-heading">
@@ -73,7 +74,69 @@
         <li><a class="liquidity-link" href="https://github.com/ANThonyRix/Countersign/blob/main/examples/confidential-liquidity.md">Reproduce the checks</a></li>
       </ul>
     </section>
+    <section class="liquidity-demo treasury-results" id="treasury" aria-labelledby="treasury-heading">
+      <header class="treasury-heading">
+        <div>
+          <h2 id="treasury-heading">Stablecoin Treasury Intelligence</h2>
+          <p>A $1 million model redemption is covered at the observed USDC price. A further 5% price drop or a freeze on protocol withdrawals leaves a shortfall.</p>
+        </div>
+        <p class="treasury-date">Telegraph #51<br><time datetime="2026-12-03">3 December 2026</time></p>
+      </header>
+      <table class="treasury-table" aria-label="Available liquidity by scenario and recorded run">
+        <thead>
+          <tr><th scope="col">Scenario</th><th scope="col">Ethereum Sepolia</th><th scope="col">Solana Devnet</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Observed spot price</th>
+            <td><strong>$1,029,588</strong><span class="treasury-covered">Covered</span></td>
+            <td><strong>$1,029,485</strong><span class="treasury-covered">Covered</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Additional 5% price drop</th>
+            <td><strong>$978,108.60</strong><span class="treasury-shortfall">$21,891.40 shortfall</span></td>
+            <td><strong>$978,010.75</strong><span class="treasury-shortfall">$21,989.25 shortfall</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Protocol withdrawals paused</th>
+            <td><strong>$979,608</strong><span class="treasury-shortfall">$20,392 shortfall</span></td>
+            <td><strong>$979,510</strong><span class="treasury-shortfall">$20,490 shortfall</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="treasury-runs">
+        <article class="treasury-run" aria-labelledby="treasury-sepolia-heading">
+          <h3 id="treasury-sepolia-heading">Sepolia escrow</h3>
+          <p>Kraken $0.999600 · Coinbase $1.000000</p>
+          <p class="muted">Two Telegraph signals · 0.02 test USDC</p>
+          <div class="treasury-actions">
+            <a class="liquidity-link" href="/api/memos/treasury-2026-12-03-9ad477ce" download="treasury-sepolia.json">Download signed JSON</a>
+            <a class="liquidity-link" href="/api/memos/treasury-2026-12-03-9ad477ce/verify" data-treasury-verify data-chains="signals" aria-describedby="treasury-sepolia-status">Verify Sepolia run</a>
+          </div>
+          <p class="treasury-verification" id="treasury-sepolia-status" role="status"></p>
+        </article>
+        <article class="treasury-run" aria-labelledby="treasury-solana-heading">
+          <h3 id="treasury-solana-heading">Solana Devnet x402</h3>
+          <p>Kraken $0.999500 · Coinbase $1.000000</p>
+          <p class="muted">Two finalized test-USDC transfers · 0.02 test USDC</p>
+          <div class="treasury-actions">
+            <a class="liquidity-link" href="/api/memos/treasury-2026-12-03-a85576d4" download="treasury-solana.json">Download signed JSON</a>
+            <a class="liquidity-link" href="/api/memos/treasury-2026-12-03-a85576d4/verify" data-treasury-verify data-chains="solana" aria-describedby="treasury-solana-status">Verify Solana run</a>
+          </div>
+          <div class="treasury-actions treasury-transfers">
+            <a class="liquidity-link" href="https://explorer.solana.com/tx/2N2vLAMNCY49X7trLbtJTtqCz9TSoRZhUTqQdiFEUm4xGc8E2T2oKroAjaJRAULZe8jz4gGjmaC3zp8JWRwLqJtd?cluster=devnet">View Kraken transfer</a>
+            <a class="liquidity-link" href="https://explorer.solana.com/tx/y5kdkpqFzifvkwedwjrhNn6di6zEKiJBmSrmGb2h1tFhxRvfidN6WETK8ibN7amaZjtYgpXYRxy2oyDUjJak6TA?cluster=devnet">View Coinbase transfer</a>
+          </div>
+          <p class="treasury-verification" id="treasury-solana-status" role="status"></p>
+        </article>
+      </div>
+      <div class="treasury-source">
+        <p>The treasury uses Circle’s reported USDC reserves as of 30 October 2026 and paid market data. Portfolio positions, the redemption amount and stress conditions are modeled.</p>
+        <a class="liquidity-link" href="https://www.circle.com/transparency">Read Circle’s reserve disclosures</a>
+      </div>
+    </section>
   </main>
   <script type="module" src="confidential-client.js"></script>
+  <script type="module" src="treasury-results.js"></script>
 </body>
 </html>
