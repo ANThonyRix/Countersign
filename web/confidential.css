@@ -68,6 +68,8 @@
 .treasury-verification[data-state="error"] { color: #f9c680; }
 .treasury-source { margin-top: 20px; }
 .treasury-source p { margin: 0; max-width: 68ch; color: var(--muted); }
+.treasury-video { margin-top: 36px; scroll-margin-top: 80px; }
+.treasury-video h3 { margin: 0; font-size: 1.25rem; }
 @media (max-width: 680px) {
   body:has(.liquidity) .bar { gap: 8px; padding-inline: 16px; }
   body:has(.liquidity) .bar-meta { gap: 6px; }

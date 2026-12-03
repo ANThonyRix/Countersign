@@ -2,11 +2,15 @@
 
 Countersign monitors whether a treasury can meet a USD redemption using its available USDC. It combines dated issuer reserve disclosures, two paid Telegraph USDC/USD observations, and the portfolio's own liquidity assumptions. Each live observation produces a signed JSON memo with the inputs, findings, signal hashes and receipt records.
 
+[Video walkthrough](https://countersign.ink/confidential.html#treasury-video) · [Transaction evidence](treasury-transactions.json)
+
 The included portfolio is illustrative. It has 980,000 USDC at the wallet, 200,000 USDC deployed in two protocol positions, and a USD 1 million redemption request. Only 50,000 USDC of the deployed positions is marked immediately withdrawable. The check shows which risks would change the decision: the redemption can be covered at a price near par, but fails under a 5% depeg or if the protocol withdrawals are unavailable.
 
 ## Recorded testnet run, December 3, 2026
 
 The [signed report](treasury-2026-12-03-9ad477ce.json) used the lower of the paid [Kraken price, 0.999600 USD](https://devnode.telegraphprotocol.com/engine/v1/signal/0x07abd2a18c4f011ec21ff2b9cc33019bbd96a260bb1ea674d655e1f8176c144f) and [Coinbase price, 1.000000 USD](https://devnode.telegraphprotocol.com/engine/v1/signal/0x16b67f947b51b442a562780819149e40da4232707d7b1018b1a650070619ff4e). Both purchases together cost 0.02 test USDC in Sepolia escrow. The CLI independently rechecked the report digest, signature and both committed signals after the run.
+
+On November 25, the report's payer deposited 10 test USDC into the Telegraph escrow. The two December 3 calls each return a receipt for 0.01 test USDC and identify Telegraph epoch 109. Telegraph batches escrow charges at the epoch boundary. When checked for submission, the node returned HTTP 404 for block 109 and both delivery proofs, so the run's epoch settlement transaction is unconfirmed. [Sepolia funding transaction](https://eth-sepolia.blockscout.com/tx/0x4d97a5e0441d0eaa30e2321a74075fed557ea29db8199da3ac966f99e10525c0) · [Telegraph escrow documentation](https://anjoman.ai/docs/using/escrow-inference)
 
 | Scenario | Available USD | Shortfall against USD 1,000,000 | Result |
 |---|---:|---:|---|

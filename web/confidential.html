@@ -79,6 +79,7 @@
         <div>
           <h2 id="treasury-heading">Stablecoin Treasury Intelligence</h2>
           <p>A $1 million model redemption is covered at the observed USDC price. A further 5% price drop or a freeze on protocol withdrawals leaves a shortfall.</p>
+          <a class="liquidity-link" href="#treasury-video">Watch the demo (1:15)</a>
         </div>
         <p class="treasury-date">Telegraph #51<br><time datetime="2026-12-03">3 December 2026</time></p>
       </header>
@@ -108,11 +109,17 @@
         <article class="treasury-run" aria-labelledby="treasury-sepolia-heading">
           <h3 id="treasury-sepolia-heading">Sepolia escrow</h3>
           <p>Kraken $0.999600 · Coinbase $1.000000</p>
-          <p class="muted">Two Telegraph signals · 0.02 test USDC</p>
+          <p class="muted">Two Telegraph receipts · epoch 109 · 0.02 test USDC</p>
           <div class="treasury-actions">
             <a class="liquidity-link" href="/api/memos/treasury-2026-12-03-9ad477ce" download="treasury-sepolia.json">Download signed JSON</a>
             <a class="liquidity-link" href="/api/memos/treasury-2026-12-03-9ad477ce/verify" data-treasury-verify data-chains="signals" aria-describedby="treasury-sepolia-status">Verify Sepolia run</a>
           </div>
+          <div class="treasury-actions treasury-transfers">
+            <a class="liquidity-link" href="https://eth-sepolia.blockscout.com/tx/0x4d97a5e0441d0eaa30e2321a74075fed557ea29db8199da3ac966f99e10525c0">View Sepolia escrow funding</a>
+            <a class="liquidity-link" href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x07abd2a18c4f011ec21ff2b9cc33019bbd96a260bb1ea674d655e1f8176c144f">View Kraken signal</a>
+            <a class="liquidity-link" href="https://devnode.telegraphprotocol.com/engine/v1/signal/0x16b67f947b51b442a562780819149e40da4232707d7b1018b1a650070619ff4e">View Coinbase signal</a>
+          </div>
+          <p class="muted">The funding transaction predates this run. Telegraph batches charges by epoch.</p>
           <p class="treasury-verification" id="treasury-sepolia-status" role="status"></p>
         </article>
         <article class="treasury-run" aria-labelledby="treasury-solana-heading">
@@ -124,8 +131,8 @@
             <a class="liquidity-link" href="/api/memos/treasury-2026-12-03-a85576d4/verify" data-treasury-verify data-chains="solana" aria-describedby="treasury-solana-status">Verify Solana run</a>
           </div>
           <div class="treasury-actions treasury-transfers">
-            <a class="liquidity-link" href="https://explorer.solana.com/tx/2N2vLAMNCY49X7trLbtJTtqCz9TSoRZhUTqQdiFEUm4xGc8E2T2oKroAjaJRAULZe8jz4gGjmaC3zp8JWRwLqJtd?cluster=devnet">View Kraken transfer</a>
-            <a class="liquidity-link" href="https://explorer.solana.com/tx/y5kdkpqFzifvkwedwjrhNn6di6zEKiJBmSrmGb2h1tFhxRvfidN6WETK8ibN7amaZjtYgpXYRxy2oyDUjJak6TA?cluster=devnet">View Coinbase transfer</a>
+            <a class="liquidity-link" href="https://explorer.solana.com/tx/2N2vLAMNCY49X7trLbtJTtqCz9TSoRZhUTqQdiFEUm4xGc8E2T2oKroAjaJRAULZe8jz4gGjmaC3zp8JWRwLqJtd?cluster=devnet">View Kraken payment transaction</a>
+            <a class="liquidity-link" href="https://explorer.solana.com/tx/y5kdkpqFzifvkwedwjrhNn6di6zEKiJBmSrmGb2h1tFhxRvfidN6WETK8ibN7amaZjtYgpXYRxy2oyDUjJak6TA?cluster=devnet">View Coinbase payment transaction</a>
           </div>
           <p class="treasury-verification" id="treasury-solana-status" role="status"></p>
         </article>
@@ -134,6 +141,14 @@
         <p>The treasury uses Circle’s reported USDC reserves as of 30 October 2026 and paid market data. Portfolio positions, the redemption amount and stress conditions are modeled.</p>
         <a class="liquidity-link" href="https://www.circle.com/transparency">Read Circle’s reserve disclosures</a>
       </div>
+      <section class="treasury-video" id="treasury-video" aria-labelledby="treasury-video-heading">
+        <h3 id="treasury-video-heading">Treasury walkthrough</h3>
+        <video controls playsinline preload="none" poster="media/treasury-51.jpg" aria-labelledby="treasury-video-heading">
+          <source src="media/treasury-51.mp4" type="video/mp4">
+          <a href="media/treasury-51.mp4">Open the treasury walkthrough</a>
+        </video>
+        <a class="liquidity-link" href="media/treasury-51.mp4" download="Countersign-51-Treasury-Demo.mp4">Download the walkthrough (MP4)</a>
+      </section>
     </section>
   </main>
   <script type="module" src="confidential-client.js"></script>

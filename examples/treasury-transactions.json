@@ -1,0 +1,65 @@
+{
+  "mission": "#51 Stablecoin Treasury Intelligence",
+  "checked_on": "2026-12-03",
+  "ethereum_sepolia": {
+    "report_id": "treasury-2026-12-03-9ad477ce",
+    "escrow_funding": {
+      "transaction_hash": "0x4d97a5e0441d0eaa30e2321a74075fed557ea29db8199da3ac966f99e10525c0",
+      "explorer_url": "https://eth-sepolia.blockscout.com/tx/0x4d97a5e0441d0eaa30e2321a74075fed557ea29db8199da3ac966f99e10525c0",
+      "block_number": 12208095,
+      "confirmed_at_utc": "2026-11-25T07:28:12Z",
+      "status": "confirmed",
+      "amount_test_usdc": 10,
+      "payer": "0x77301A935d97F9c08d1F50829060B0Eb31346d5E",
+      "escrow": "0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b",
+      "scope": "Earlier deposit into the same wallet's Telegraph escrow."
+    },
+    "run_epoch": {
+      "epoch_id": 109,
+      "settlement_transaction_status": "unconfirmed",
+      "epoch_block_http_status_at_check": 404,
+      "epoch_block_url": "https://devnode.telegraphprotocol.com/v1/blocks/109",
+      "amount_test_usdc": 0.02,
+      "receipts": [
+        {
+          "venue": "Kraken",
+          "amount_test_usdc": 0.01,
+          "receipt_hash": "0x2b3e9354e981a4255aec2211c6877a7cce7310e0e5c2813e454125c6bf0c2a32",
+          "signal_url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x07abd2a18c4f011ec21ff2b9cc33019bbd96a260bb1ea674d655e1f8176c144f",
+          "delivery_proof_http_status_at_check": 404
+        },
+        {
+          "venue": "Coinbase",
+          "amount_test_usdc": 0.01,
+          "receipt_hash": "0x51c43890cdb189d53bdbf5a395543d6b8d5afb6b9d448d3365e7ecb12bbcad23",
+          "signal_url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x16b67f947b51b442a562780819149e40da4232707d7b1018b1a650070619ff4e",
+          "delivery_proof_http_status_at_check": 404
+        }
+      ]
+    }
+  },
+  "solana_devnet": {
+    "report_id": "treasury-2026-12-03-a85576d4",
+    "rpc_url": "https://api.devnet.solana.com",
+    "payer": "5PAFXNbwdrjouwC7Qz8XpAntkoRgDEcD2iZXiZXG4WP3",
+    "usdc_mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+    "payments": [
+      {
+        "venue": "Kraken",
+        "signature": "2N2vLAMNCY49X7trLbtJTtqCz9TSoRZhUTqQdiFEUm4xGc8E2T2oKroAjaJRAULZe8jz4gGjmaC3zp8JWRwLqJtd",
+        "explorer_url": "https://explorer.solana.com/tx/2N2vLAMNCY49X7trLbtJTtqCz9TSoRZhUTqQdiFEUm4xGc8E2T2oKroAjaJRAULZe8jz4gGjmaC3zp8JWRwLqJtd?cluster=devnet",
+        "slot": 529021120,
+        "status": "finalized",
+        "amount_test_usdc": 0.01
+      },
+      {
+        "venue": "Coinbase",
+        "signature": "y5kdkpqFzifvkwedwjrhNn6di6zEKiJBmSrmGb2h1tFhxRvfidN6WETK8ibN7amaZjtYgpXYRxy2oyDUjJak6TA",
+        "explorer_url": "https://explorer.solana.com/tx/y5kdkpqFzifvkwedwjrhNn6di6zEKiJBmSrmGb2h1tFhxRvfidN6WETK8ibN7amaZjtYgpXYRxy2oyDUjJak6TA?cluster=devnet",
+        "slot": 529021133,
+        "status": "finalized",
+        "amount_test_usdc": 0.01
+      }
+    ]
+  }
+}
