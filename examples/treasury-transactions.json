@@ -16,8 +16,13 @@
     },
     "run_epoch": {
       "epoch_id": 109,
-      "settlement_transaction_status": "unconfirmed",
-      "epoch_block_http_status_at_check": 404,
+      "settlement_transaction_status": "confirmed",
+      "settlement_transaction_hash": "0x75fffbccd2cdb183e982c2598cd4dbb43c336d380d5493e5bb23b246a49e4df5",
+      "settlement_explorer_url": "https://eth-sepolia.blockscout.com/tx/0x75fffbccd2cdb183e982c2598cd4dbb43c336d380d5493e5bb23b246a49e4df5",
+      "settlement_block_number": 12263559,
+      "settlement_at_utc": "2026-12-03T14:24:36Z",
+      "protocol_state_root": "0x421f446c826aaf96fc8aa2ce0b8dc4f56bc93b6789971ffd3ec7824606f95959",
+      "epoch_block_http_status_at_check": 200,
       "epoch_block_url": "https://devnode.telegraphprotocol.com/v1/blocks/109",
       "amount_test_usdc": 0.02,
       "receipts": [
@@ -26,14 +31,16 @@
           "amount_test_usdc": 0.01,
           "receipt_hash": "0x2b3e9354e981a4255aec2211c6877a7cce7310e0e5c2813e454125c6bf0c2a32",
           "signal_url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x07abd2a18c4f011ec21ff2b9cc33019bbd96a260bb1ea674d655e1f8176c144f",
-          "delivery_proof_http_status_at_check": 404
+          "delivery_proof_url": "https://devnode.telegraphprotocol.com/v1/blocks/109/deliveries/0x2b3e9354e981a4255aec2211c6877a7cce7310e0e5c2813e454125c6bf0c2a32",
+          "delivery_proof_http_status_at_check": 200
         },
         {
           "venue": "Coinbase",
           "amount_test_usdc": 0.01,
           "receipt_hash": "0x51c43890cdb189d53bdbf5a395543d6b8d5afb6b9d448d3365e7ecb12bbcad23",
           "signal_url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x16b67f947b51b442a562780819149e40da4232707d7b1018b1a650070619ff4e",
-          "delivery_proof_http_status_at_check": 404
+          "delivery_proof_url": "https://devnode.telegraphprotocol.com/v1/blocks/109/deliveries/0x51c43890cdb189d53bdbf5a395543d6b8d5afb6b9d448d3365e7ecb12bbcad23",
+          "delivery_proof_http_status_at_check": 200
         }
       ]
     }
