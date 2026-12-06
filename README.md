@@ -22,6 +22,18 @@ Questions about usage, costs, safety or the memo format: see [FAQ.md](FAQ.md).
 Findings can trigger follow-up checks. A sanctions hit, a dead or missing registry record, or a bot-run
 audience makes the agent buy a targeted news search.
 
+## Season II reviewer guides
+
+Each guide links to the working demo, video, reproduction steps and recorded evidence for its use case.
+
+| Use case | Reviewer guide |
+|---|---|
+| Stablecoin Treasury Intelligence (#51) | [USDC liquidity on Ethereum Sepolia and Solana Devnet](use-cases/stablecoin-treasury-intelligence/) |
+| Cross-Border Procurement | [Alibaba.com sourcing, shipment checks and partner verification](use-cases/cross-border-procurement/) |
+| Solana Supplier Escrow | [Payment holds and a verified Devnet release](use-cases/solana-supplier-escrow/) |
+| Startup Investment Intelligence | [Ownership diligence and a report anchor on Solana Devnet](use-cases/startup-investment-intelligence/) |
+| Confidential Institutional Intelligence | [Encrypted liquidity checks with Arcium](use-cases/confidential-institutional-intelligence/) |
+
 ## Run it in 10 minutes
 
 Needs Node 20.18+ (tested on Node 24).
